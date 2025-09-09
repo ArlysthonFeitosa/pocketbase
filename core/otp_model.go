@@ -99,6 +99,16 @@ func (m *OTP) SetSentTo(val string) {
 	m.Set("sentTo", val)
 }
 
+// Password returns the "password" record field value.
+func (m *OTP) Password() string {
+	return m.GetString("password")
+}
+
+// SetPassword updates the "password" record field value.
+func (m *OTP) SetPassword(password string) {
+	m.Set("password", password)
+}
+
 // Created returns the "created" record field value.
 func (m *OTP) Created() types.DateTime {
 	return m.GetDateTime("created")
