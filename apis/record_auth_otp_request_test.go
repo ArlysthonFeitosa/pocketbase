@@ -235,7 +235,7 @@ func TestRecordRequestOTP(t *testing.T) {
 			},
 			ExpectedStatus: 200,
 			ExpectedContent: []string{
-				`"otpId":"otp_9"`,
+				`"otpId":"otp_9//123456"`,
 			},
 			ExpectedEvents: map[string]int{
 				"*":                         0,
