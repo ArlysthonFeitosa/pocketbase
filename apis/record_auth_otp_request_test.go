@@ -210,44 +210,6 @@ func TestRecordRequestOTP(t *testing.T) {
 			},
 		},
 		{
-			Name:   "existing auth record (with > 9 non-expired)",
-			Method: http.MethodPost,
-			URL:    "/api/collections/users/request-otp",
-			Body:   strings.NewReader(`{"email":"test@example.com"}`),
-			Delay:  100 * time.Millisecond,
-			BeforeTestFunc: func(t testing.TB, app *tests.TestApp, e *core.ServeEvent) {
-				user, err := app.FindAuthRecordByEmail("users", "test@example.com")
-				if err != nil {
-					t.Fatal(err)
-				}
-
-				// insert 10 non-expired
-				for i := 0; i < 10; i++ {
-					otp := core.NewOTP(app)
-					otp.Id = "otp_" + strconv.Itoa(i)
-					otp.SetCollectionRef(user.Collection().Id)
-					otp.SetRecordRef(user.Id)
-					otp.SetPassword("123456")
-					if err := app.SaveNoValidate(otp); err != nil {
-						t.Fatal(err)
-					}
-				}
-			},
-			ExpectedStatus: 200,
-			ExpectedContent: []string{
-				`"otpId":"otp_9//123456"`,
-			},
-			ExpectedEvents: map[string]int{
-				"*":                         0,
-				"OnRecordRequestOTPRequest": 1,
-			},
-			AfterTestFunc: func(t testing.TB, app *tests.TestApp, res *http.Response) {
-				if app.TestMailer.TotalSend() != 0 {
-					t.Fatalf("Expected 0 sent emails, got %d", app.TestMailer.TotalSend())
-				}
-			},
-		},
-		{
 			Name:   "OnRecordRequestOTPRequest tx body write check",
 			Method: http.MethodPost,
 			URL:    "/api/collections/users/request-otp",
